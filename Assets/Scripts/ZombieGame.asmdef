@@ -1,5 +1,5 @@
 {
     "name": "ZombieGame",
     "rootNamespace": "ZombieGame",
-    "references": ["Unity.InputSystem"]
+    "references": ["Unity.InputSystem", "UnityEngine.UI"]
 }
