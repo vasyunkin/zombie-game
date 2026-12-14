@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -10,6 +11,8 @@ namespace ZombieGame
         [SerializeField] private GameConfig config;
         private Rigidbody2D body;
         private CircleCollider2D shape;
+
+        public event Action HitByEnemy;
 
         private void Awake()
         {
@@ -29,6 +32,12 @@ namespace ZombieGame
                 (keyboard.wKey.isPressed ? 1f : 0f) - (keyboard.sKey.isPressed ? 1f : 0f));
             var step = input.normalized * (config.playerSpeed * Time.fixedDeltaTime);
             body.MovePosition(arena.Constrain(body.position + step, shape.radius));
+        }
+
+        private void OnCollisionEnter2D(Collision2D hit)
+        {
+            if (hit.gameObject.TryGetComponent(out Enemy enemy) && enemy.IsAlive)
+                HitByEnemy?.Invoke();
         }
     }
 }

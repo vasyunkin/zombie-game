@@ -17,8 +17,11 @@ namespace ZombieGame
         private readonly List<Collider2D> targets = new();
         private Vector2 aim = Vector2.right;
         private float particlesToEmit;
+        private bool waitForMouseRelease;
 
         public event Action EnemyKilled;
+
+        public void SuppressUntilRelease() => waitForMouseRelease = true;
 
         private void Update()
         {
@@ -26,8 +29,12 @@ namespace ZombieGame
             if (Time.timeScale == 0f || mouse == null || !mouse.leftButton.isPressed)
             {
                 particlesToEmit = 0f;
+                waitForMouseRelease = false;
                 return;
             }
+
+            if (waitForMouseRelease)
+                return;
 
             Vector2 origin = transform.position;
             Vector2 cursor = worldCamera.ScreenToWorldPoint(mouse.position.ReadValue());

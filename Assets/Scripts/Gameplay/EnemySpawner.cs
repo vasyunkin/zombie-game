@@ -9,7 +9,6 @@ namespace ZombieGame
         [SerializeField] private GameConfig config;
 
         private double lastAttemptTime;
-        private double matchTime;
 
         public static int DifficultyAt(double activeSeconds)
         {
@@ -28,9 +27,8 @@ namespace ZombieGame
                 config.spawnInterval - DifficultyAt(activeSeconds) * config.spawnIntervalDecreasePerStep);
         }
 
-        private void Update()
+        public void Tick(double matchTime)
         {
-            matchTime += Time.deltaTime;
             if (matchTime - lastAttemptTime < IntervalAt(config, matchTime))
                 return;
 
