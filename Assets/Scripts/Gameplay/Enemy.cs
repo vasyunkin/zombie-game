@@ -40,7 +40,7 @@ namespace ZombieGame
             if (IsAlive)
             {
                 flashUntil = matchTime + 0.12;
-                visual.color = Color.Lerp(normalColor, Color.white, 0.8f);
+                visual.color = new Color32(255, 143, 111, 255);
             }
             else
             {
