@@ -86,7 +86,7 @@ namespace ZombieGame
                     velocity = direction * speed,
                     startLifetime = config.flamethrowerRange / speed,
                     startSize = Random.Range(0.13f, 0.26f),
-                    startColor = Color.Lerp(new Color(1f, 0.37f, 0.05f), new Color(1f, 0.9f, 0.23f), Random.value)
+                    startColor = Color.Lerp(new Color32(233, 163, 78, 255), new Color32(248, 208, 125, 255), Random.value)
                 };
                 flame.Emit(particle, 1);
             }

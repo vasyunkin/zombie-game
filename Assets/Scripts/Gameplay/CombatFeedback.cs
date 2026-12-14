@@ -19,7 +19,7 @@ namespace ZombieGame
             text.fontSize = 42;
             text.characterSize = 0.075f;
             text.text = $"-{amount}";
-            text.color = Color.white;
+            text.color = new Color32(217, 213, 197, 255);
             text.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
             var renderer = text.GetComponent<MeshRenderer>();
             renderer.sharedMaterial = text.font.material;
@@ -35,7 +35,7 @@ namespace ZombieGame
             effect.transform.localScale = Vector3.one * 0.3f;
             var renderer = effect.gameObject.AddComponent<SpriteRenderer>();
             renderer.sprite = circle;
-            renderer.color = new Color(0.66f, 0.9f, 0.37f, 0.65f);
+            renderer.color = new Color32(166, 145, 105, 166);
             renderer.sortingOrder = 3;
             effect.death = renderer;
             effect.initialColor = renderer.color;
