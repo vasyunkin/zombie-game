@@ -17,10 +17,10 @@ MonoBehaviour:
   enemySpeed: 4
   enemyMaxHealth: 3
   flamethrowerDamage: 1
-  flamethrowerRange: 3.3
+  flamethrowerRange: 4
   flamethrowerAngle: 65
   damageInterval: 0.3
-  spawnProbability: 0.85
-  spawnInterval: 1.8
+  spawnProbability: 0.8
+  spawnInterval: 1.3
   minSpawnInterval: 0.5
   spawnIntervalDecreasePerStep: 0.175
