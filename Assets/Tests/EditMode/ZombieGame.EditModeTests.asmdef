@@ -1,0 +1,6 @@
+{
+    "name": "ZombieGame.EditModeTests",
+    "references": ["ZombieGame"],
+    "includePlatforms": ["Editor"],
+    "optionalUnityReferences": ["TestAssemblies"]
+}

@@ -323,6 +323,70 @@ Transform:
   - {fileID: 1831389763}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1484300875
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1484300878}
+  - component: {fileID: 1484300877}
+  - component: {fileID: 1484300876}
+  m_Layer: 0
+  m_Name: Enemy Spawning
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1484300876
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1484300875}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 75f279e196c65bc489edb441ee15135d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ZombieGame::ZombieGame.EnemySpawner
+  factory: {fileID: 1484300877}
+  arena: {fileID: 1835460089}
+  config: {fileID: 11400000, guid: b54ac032a92de1d4a950c45fc6a88f7d, type: 2}
+--- !u!114 &1484300877
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1484300875}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2751977fc96b2464cbe772715aaa0e35, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ZombieGame::ZombieGame.EnemyFactory
+  prefab: {fileID: 664511221485665137, guid: 01fd1e299b49e334f9efd8a9384926a7, type: 3}
+  arena: {fileID: 1835460089}
+  player: {fileID: 1340728550}
+  config: {fileID: 11400000, guid: b54ac032a92de1d4a950c45fc6a88f7d, type: 2}
+--- !u!4 &1484300878
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1484300875}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1831389762
 GameObject:
   m_ObjectHideFlags: 0
@@ -647,3 +711,4 @@ SceneRoots:
   - {fileID: 1853383952}
   - {fileID: 1835460090}
   - {fileID: 1340728551}
+  - {fileID: 1484300878}
