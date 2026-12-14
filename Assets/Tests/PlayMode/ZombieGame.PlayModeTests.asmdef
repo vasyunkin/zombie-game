@@ -1,0 +1,5 @@
+{
+    "name": "ZombieGame.PlayModeTests",
+    "references": ["ZombieGame", "Unity.InputSystem"],
+    "optionalUnityReferences": ["TestAssemblies"]
+}
