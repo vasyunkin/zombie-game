@@ -9,6 +9,7 @@ namespace ZombieGame
         [SerializeField] private MatchController match;
         [SerializeField] private Text time;
         [SerializeField] private Text kills;
+        [SerializeField] private Text coins;
         [SerializeField] private Text finalTime;
         [SerializeField] private Text finalKills;
         [SerializeField] private GameObject pause;
@@ -19,9 +20,11 @@ namespace ZombieGame
         {
             match.TimeChanged += ShowTime;
             match.KillsChanged += ShowKills;
+            match.CoinsChanged += ShowCoins;
             match.StateChanged += ShowState;
             ShowTime(match.Result.seconds);
             ShowKills(match.Result.kills);
+            ShowCoins(match.Coins);
             ShowState(match.State);
         }
 
@@ -29,6 +32,7 @@ namespace ZombieGame
         {
             match.TimeChanged -= ShowTime;
             match.KillsChanged -= ShowKills;
+            match.CoinsChanged -= ShowCoins;
             match.StateChanged -= ShowState;
             Cursor.visible = true;
         }
@@ -43,6 +47,8 @@ namespace ZombieGame
 
         private void ShowTime(double seconds) => time.text = MatchStats.FormatTime(seconds);
         private void ShowKills(int count) => kills.text = count.ToString();
+
+        private void ShowCoins(int count) => coins.text = $"Монеты: {count}";
 
         private void ShowState(MatchState state)
         {

@@ -17,6 +17,7 @@ namespace ZombieGame
         [SerializeField] private PlayerMovement player;
         [SerializeField] private Flamethrower weapon;
         [SerializeField] private EnemySpawner spawner;
+        [SerializeField] private CoinSpawner coinSpawner;
 
         private readonly MatchStats stats = new();
         private RecordStorage records;
@@ -25,8 +26,10 @@ namespace ZombieGame
 
         public MatchState State { get; private set; }
         public MatchResult Result => stats.Result;
+        public int Coins { get; private set; }
         public event Action<double> TimeChanged;
         public event Action<int> KillsChanged;
+        public event Action<int> CoinsChanged;
         public event Action<MatchState> StateChanged;
 
         private void Awake()
@@ -65,6 +68,7 @@ namespace ZombieGame
                 TimeChanged?.Invoke(stats.Seconds);
 
             spawner.Tick(stats.Seconds);
+            coinSpawner.Tick(stats.Seconds, this);
         }
 
         public void TogglePause()
@@ -118,6 +122,16 @@ namespace ZombieGame
 
             stats.AddKill();
             KillsChanged?.Invoke(stats.Kills);
+        }
+
+        public bool TryCollectCoin()
+        {
+            if (State != MatchState.Playing || loading)
+                return false;
+
+            Coins++;
+            CoinsChanged?.Invoke(Coins);
+            return true;
         }
 
         private void SaveResult()
